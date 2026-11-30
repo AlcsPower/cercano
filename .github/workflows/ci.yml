@@ -31,6 +31,9 @@ jobs:
       - name: Verify source files license headers (AGPL-3.0)
         run: bash tools/check-license-headers.sh
 
+      - name: Verify vendor/ matches patches/
+        run: bash tools/check-patches.sh
+
   rust-checks:
     name: Rust (fmt, clippy, test)
     runs-on: ubuntu-latest
