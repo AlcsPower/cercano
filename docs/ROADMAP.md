@@ -1,7 +1,7 @@
 # Cercano — Roadmap
 
 **Versión:** 0.6 · **Fecha:** 2026-11-10 · **Coordinador:** Claude · **Dueño del producto:** AlcsPower
-**Repositorio:** `AlcsPower/cercano` · **Licencia prevista:** AGPL-3.0 (heredada de upstream; ver §8 sobre el archivo `LICENSE`)
+**Repositorio:** `AlcsPower/cercano` · **Licencia:** AGPL-3.0 (heredada de upstream)
 
 ---
 
@@ -111,19 +111,19 @@ El equipo arranca con los valores por defecto indicados; si cambia alguno, avisa
 | D5 | Acceso de los agentes al repositorio `AlcsPower/cercano` | **Resuelto** el 2026-11-05 |
 | D6 | Versión base de upstream | Última etiqueta estable de ambos repos en la fecha de F0-02 |
 | D7 | Texto de licencia | **Resuelto** el 2026-11-05: `LICENSE` contiene el texto oficial de AGPL-3.0 |
-| D8 | Origen de las credenciales de administrador para la elevación (ver `PLAN-F3-GENERADOR.md` §3) | Tecleo manual del técnico en cada solicitud, sin almacenar nada; Windows LAPS en F5; bóveda propia descartada |
+| D8 | Origen de las credenciales de administrador para la elevación (ver `PLAN-F3-GENERADOR.md` §3) | Tecleo manual del técnico en cada solicitud, sin almacenar nada; Windows LAPS diferido (`adr/014-diferimiento-windows-laps.md`); bóveda propia descartada |
 | D9 | Alcance y ubicación de Cercano Chat | **Resuelto 2026-11-09:** chat embebido en el cliente Cercano, gestión en `console-web`, adjuntos (imágenes/PDF), notificaciones y escalado remoto; fase F4.5 después de F4. Nombre y Apellido del contacto se piden la primera vez, se guardan localmente y como snapshot en la conversación. |
 | D10 | Motores de base de datos de F8 | PostgreSQL obligatorio; SQL Server **diferido** en F8-01: `sqlx 0.8`/`0.9` no tienen driver MSSQL y no hay nada que validar; retomarlo exige una capa `tiberius` con decisión y spike propios (guía de arranque en `adr/011-portabilidad-bd.md` §7). SQLite sigue siendo el motor de instalación por defecto |
 | D11 | Destino y retención de respaldos | `./data/backups`, 30 copias / 30 días; copia fuera del equipo cifrada por el operador; las claves se respaldan por el procedimiento aparte (`docs/guias/rotacion-claves.md`) |
 
 ## 8. Estado actual
 
-- **Repositorio:** `AlcsPower/cercano` (privado) accesible para los agentes desde el 2026-11-05. Se trabaja en la rama `docs/F0-01-gobernanza`, no en `main`. `status/TAREAS.md` da F0 y F1 por `Hecho`.
-- **Por reconciliar (2026-11-06):** F0-05 a F0-08 y F0-10 figuran como `Hecho`, pero no hay informe en `status/informes/` ni documento en `docs/spikes/` (solo existe S1), y `docs/adr/` está vacío. F3 depende del veredicto de S4 (H4); hasta verlo, el diseño de F3 sigue siendo una propuesta.
+- **Repositorio:** `AlcsPower/cercano` (público). Las ramas salen de `main` y los PR van a `main`. El estado de cada tarea está en `status/TAREAS.md` y los bloqueos en `status/BLOCKERS.md`.
+- **Por reconciliar (revisado el 2026-12-28):** F0-05 a F0-08 y F0-10 figuran como `Hecho`, pero no hay informe en `status/informes/` ni documentos de los spikes S2 a S5 en `docs/spikes/`. En `docs/adr/` faltan los ADR 001 a 007 y 009.
 - **Licencia:** el repositorio se distribuye bajo **AGPL-3.0** (verificado con `tools/check-license.sh`). Bloqueo B-001 resuelto.
 - **Marca:** logo, iconos y guía de uso en `branding/`.
-- **Cercano Chat (F4.5):** diseño, contrato y planificación en `PLAN-F4.5-CHAT.md`, `specs/chat.md` y `adr/010-cercano-chat.md`; la implementación queda encolada después de cerrar F4.
-- **F4:** plan detallado en `PLAN-F4-CONSOLA.md`; RBAC y 2FA pueden ir en paralelo con F3; solo el generador (F4-07) espera F3-07.
+- **Cercano Chat (F4.5):** diseño, contrato y planificación en `PLAN-F4.5-CHAT.md`, `specs/chat.md` y `adr/010-cercano-chat.md`; implementado; cierre en `status/F4.5-cierre.md`.
+- **F4:** plan en `PLAN-F4-CONSOLA.md`; cierre en `status/F4-cierre.md`.
 - **F8 (extra post-v1):** plan en `PLAN-F8-PORTABILIDAD.md`, decisión en `adr/011-portabilidad-bd.md`, contrato en `specs/db-portabilidad.md` y operación en `guias/respaldos-y-migracion.md`, por petición del dueño (2026-11-10): respaldos gestionados y migración asistida a PostgreSQL desde la consola. Se detalla antes de tiempo respecto a la regla de olas de §2; no bloquea M4. **F8-01 (2026-11-10):** inventario de las 142 sentencias y SQL Server diferido porque `sqlx 0.8` no tiene driver MSSQL (ver `status/informes/F8-01.md`).
 - **Documentos relacionados:** `ARQUITECTURA.md`, `../AGENTS.md`, `PLAN-F0-F1.md`, `PLAN-F2-AUDITORIA.md`, `PLAN-F3-GENERADOR.md`, `PLAN-F4-CONSOLA.md`, `PLAN-F4.5-CHAT.md`, `PLAN-F8-PORTABILIDAD.md`, `adr/011-portabilidad-bd.md`, `specs/db-portabilidad.md`, `guias/respaldos-y-migracion.md`, `PLAN-DE-PRUEBAS.md`, `status/TAREAS.md`, `status/BLOCKERS.md`.
 
