@@ -27,4 +27,4 @@ Prueba solo en tu propio laboratorio o contra instancias que controles. No acced
 
 ## Para los agentes del proyecto
 
-Los hallazgos internos se anotan en `docs/status/SECURITY-PRIVADO.md` y se avisa al Coordinador (ver `AGENTS.md`, sección 7).
+El repositorio es público: los hallazgos internos se comunican por los mismos canales privados de arriba y se avisa al Coordinador y al dueño. No se describen en issues, PR, commits ni archivos del repositorio (ver `AGENTS.md`, sección 7).
