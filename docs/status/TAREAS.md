@@ -35,6 +35,8 @@ Estados: `Pendiente` · `En curso` · `En verificación` · `Hecho` · `Bloquead
 
 ## F2
 
+> **Por reconciliar (2026-12-28):** F2-04 y F2-05 siguen `En verificación`, pero F2-06, F2-07, F2-09 y F2-12, que dependen de ellas, figuran como `Hecho`. M1 sigue abierto (`F2-cierre.md`).
+
 | ID | Tarea | Dep. | Rol | Verifica | Estado |
 |---|---|---|---|---|---|
 | F2-01 | Especificación del esquema de eventos | F1 cerrado | ControlPlane | Seguridad | Hecho |
@@ -54,6 +56,8 @@ Estados: `Pendiente` · `En curso` · `En verificación` · `Hecho` · `Bloquead
 | F2-15 | Grabación de sesión vinculada a eventos (opcional) | F2-05 | Cliente + ControlPlane | Seguridad | Pendiente |
 
 ## F3
+
+> **Por reconciliar (2026-12-28):** F3-12 figura como `Hecho`, pero M2 está reabierto por B-002: no se ha demostrado que el instalador arranque (ver la fe de erratas de `F3-cierre.md`).
 
 | ID | Tarea | Dep. | Rol | Verifica | Estado |
 |---|---|---|---|---|---|
@@ -198,4 +202,4 @@ Fuente: `docs/PLAN-F8-PORTABILIDAD.md`. Después de F7; **no bloquea M4**. SQL S
 | F8-09 | Matriz de pruebas SQLite/PostgreSQL/SQL Server y pruebas de fallo | F8-04…08 | QA | Coordinador | Pendiente |
 | F8-10 | Runbook `docs/guias/respaldos-y-migracion.md`, cierre e informe | F8-09 | Coordinador | Dueño | Pendiente |
 
-_Total: 58 tareas F0–F3 (F3-19a, F3-19…22 reabren M2, ver B-002), 13 de F4, 16 de F4.5, 13 de F5, 10 de F6, 13 de F7 y 10 de F8 (extra post-v1, no bloquea M4). Los planes F5–F8 están revisados por el Coordinador y pendientes de aprobación del dueño; no indican que las fases hayan comenzado. F8-01 arrancó el 2026-11-10 (análisis y ADR, sin código) y está en verificación; el resto de F8 sigue a la espera de esa aprobación. F5-01 quedó redactado el 2026-11-10 (ADR-012 y spec de identidad) y espera la aprobación del dueño y la revisión de Seguridad; no se ha escrito código de F5. F6-01 midió el laboratorio el 2026-11-10 (RTT, pérdida, throughput y consumo de relay; ver S7 e informe) y está en verificación: la medición de sesión queda para F6-05/F6-06._
+_Total: 58 tareas F0–F3 (F3-19a, F3-19…22 reabren M2, ver B-002), 13 de F4, 16 de F4.5, 13 de F5, 10 de F6, 13 de F7 y 10 de F8 (extra post-v1, no bloquea M4). Los planes F6–F8 están revisados por el Coordinador y pendientes de aprobación del dueño; no indican que las fases hayan comenzado. F8-01 arrancó el 2026-11-10 (análisis y ADR, sin código) y está en verificación; el resto de F8 sigue a la espera de esa aprobación. F5 se cerró el 2026-11-16 (`F5-cierre.md`). F6-01 midió el laboratorio el 2026-11-10 (RTT, pérdida, throughput y consumo de relay; ver S7 e informe) y está en verificación: la medición de sesión queda para F6-05/F6-06._

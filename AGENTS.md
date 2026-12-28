@@ -18,9 +18,9 @@ Si algo contradice estos documentos, **se detiene la tarea y se reporta al Coord
 | Rol | Responsabilidad |
 |---|---|
 | **Coordinador** | Mantiene roadmap y planes, asigna tareas, resuelve dependencias, aprueba cierres de fase |
-| **Agente-Servidor** | `server/`, hbbs/hbbr, packaging del servidor |
-| **Agente-Cliente** | `client/`, parches al cliente, rebranding |
-| **Agente-ControlPlane** | `control-plane/`, `audit-core/` |
+| **Agente-Servidor** | `vendor/server/` mediante `patches/` (hbbs/hbbr), `deploy/` |
+| **Agente-Cliente** | `client/`, `vendor/client/` mediante `patches/`, rebranding |
+| **Agente-ControlPlane** | `control-plane/` (incluye `control-plane/audit-core/`) |
 | **Agente-Builder** | `builder/`, CI/CD, firma, empaquetado |
 | **Agente-Web** | `console-web/` |
 | **Agente-QA** | Escribe y ejecuta pruebas, mantiene el laboratorio LAN, verifica criterios de aceptación; **no verifica su propio código** |
@@ -57,7 +57,7 @@ Estados: `Pendiente` → `En curso` → `En verificación` → `Hecho`; también
 ## 6. Reglas legales (críticas)
 
 - **Clean-room:** no se descargan, ejecutan, descompilan ni inspeccionan binarios de RustDesk Server Pro ni código de procedencia dudosa. Solo documentación pública y código abierto.
-- **Licencia:** todo código nuevo lleva el encabezado AGPL-3.0; las dependencias nuevas deben ser compatibles. **No se importa código de upstream (`vendor/`) mientras el archivo `LICENSE` no sea el texto oficial de AGPL-3.0** (ver `docs/status/BLOCKERS.md`, B-001).
+- **Licencia:** todo código nuevo lleva el encabezado AGPL-3.0; las dependencias nuevas deben ser compatibles. `LICENSE` debe conservar el texto oficial de AGPL-3.0 (lo comprueba `tools/check-license.sh`).
 - **Marca:** no usar el nombre ni el logo de RustDesk en binarios, instaladores ni interfaz. Usar el logo de Cercano solo según `branding/README.md`.
 
 ## 7. Reglas de seguridad
@@ -65,7 +65,7 @@ Estados: `Pendiente` → `En curso` → `En verificación` → `Hecho`; también
 - Sin secretos, claves ni certificados en el repositorio, en logs ni en artefactos; usar variables de entorno o gestor de secretos.
 - Pruebas de seguridad (fuzzing, intentos de manipulación) solo contra el laboratorio LAN propio, nunca contra sistemas de terceros.
 - Toda función que dé acceso remoto debe poder auditarse y desactivarse por política.
-- Si se encuentra una vulnerabilidad: no publicarla en issues públicos; reportarla en `docs/status/SECURITY-PRIVADO.md` y avisar al Coordinador.
+- El repositorio es público. Si se encuentra una vulnerabilidad, no describirla en issues, PR, commits ni archivos del repositorio, tampoco en `docs/status/SECURITY-PRIVADO.md`: reportarla por el canal privado de `SECURITY.md` y avisar al Coordinador y al dueño.
 
 ## 8. Comunicación
 
